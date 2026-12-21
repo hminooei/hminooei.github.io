@@ -1,5 +1,7 @@
 # 2027: From "Teammate" to Agent Teams
 
+![Do Something Great](/images/ai-2027.jpg "by Clark Tibbs on Unsplash")
+
 A year ago today, I wrote about [2026 as the year AI moves from "tool" to "teammate"](/2025/12/21/2026-ai-moves-from-tool-to-teammate.html). Here is what I expect in 2027.
 
 ## ⚡ Acceleration and Agent Teams
