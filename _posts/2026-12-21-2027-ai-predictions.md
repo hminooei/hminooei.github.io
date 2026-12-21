@@ -4,7 +4,7 @@ A year ago today, I wrote about [2026 as the year AI moves from "tool" to "teamm
 
 ## ⚡ Acceleration and Agent Teams
 
-Barring regulation, infrastructure, or energy headwinds, acceleration continues in 2027. The delta we saw in the last 12 months will be felt in the next 3-4 months. In particular, teams of agents working toward a shared goal for days and weeks will become common.
+Barring regulation, infrastructure, or energy headwinds, acceleration continues in 2027. The delta we saw in AI agent capabilities over the last 12 months will be felt in the next 3-4 months. In particular, teams of agents working toward a shared goal for days and weeks will become common.
 
 ## 🔬 AI for Science
 
