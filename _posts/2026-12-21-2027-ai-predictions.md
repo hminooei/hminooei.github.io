@@ -12,7 +12,7 @@ AI is already beyond human level in math and computer science. In 2027, it will 
 
 ## 🤖 Robotics and Hardware
 
-Models will start to meaningfully contribute to robotics and hardware, in areas like hardware design and robot programming.
+Models will start to meaningfully contribute to robotics and hardware, in areas like hardware design and operating robots.
 
 ## 🛡️ Cyber Attacks
 
