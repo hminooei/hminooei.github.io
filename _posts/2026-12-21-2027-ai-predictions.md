@@ -14,6 +14,10 @@ AI is already beyond human level in math and computer science. In 2027, it will 
 
 Models will start to meaningfully contribute to robotics and hardware, in areas like hardware design and operating robots.
 
+## 🧠 Overflow of Intelligence
+
+One new challenge in 2027 will be managing the overflow of intelligence.
+
 ## 🛡️ Cyber Attacks
 
 Cyber attacks will continue much like what we saw in the last 50 days of 2026. (For earlier thoughts on why these risks are hard to dismiss, see [The AI Risks Are Real](/2026/09/14/the-ai-risks-are-real.html).)
