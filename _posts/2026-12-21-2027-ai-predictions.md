@@ -18,7 +18,7 @@ Models will start to meaningfully contribute to robotics and hardware, in areas 
 
 ## 🧠 Overflow of Intelligence
 
-One new challenge in 2027 will be managing the overflow of intelligence. When good reasoning is cheap and near constant, the scarce resource becomes human judgment and attention: picking the right problems and knowing what, where and how to gate the agent actions.
+One new challenge in 2027 will be managing the overflow of intelligence. When good reasoning is cheap and near constant, the scarce resource becomes human attention and judgment: picking the right problems and knowing what, where and how to gate the agent actions.
 
 ## 🛡️ Cyber Attacks
 
