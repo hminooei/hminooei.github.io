@@ -10,6 +10,10 @@ Barring regulation, infrastructure, or energy headwinds, acceleration continues 
 
 AI is already beyond human level in math and computer science. In 2027, it will make similar progress in theoretical and analytical domains of physics, chemistry, biology, and related fields, along with bigger progress in many other areas of science. The level of shock that rippled through math professionals on [October 6, 2026](/2026/10/07/superintelligence-is-here-in-math.html) will most likely happen in a few other science domains too.
 
+## 🤖 Robotics and Hardware
+
+Models will start to meaningfully contribute to robotics and hardware, in areas like hardware design and robot programming.
+
 ## 🛡️ Cyber Attacks
 
 Cyber attacks will continue much like what we saw in the last 50 days of 2026. (For earlier thoughts on why these risks are hard to dismiss, see [The AI Risks Are Real](/2026/09/14/the-ai-risks-are-real.html).)
