@@ -3,15 +3,30 @@
 
   {%- include head.html -%}
 
-  <body>
+  <body class="layout-{{ page.layout | default: 'default' }}{% if page.url == '/' or page.url == '/index.html' %} is-home{% endif %}">
+    <a class="skip-link" href="#main-content">Skip to content</a>
 
     {%- include header.html -%}
 
-    <main class="page-content" aria-label="Content">
-      <div class="wrapper page-shell">
-        <aside class="social-sidebar" aria-label="Social links">
-          {%- include social.html -%}
+    <main class="page-content" id="main-content" aria-label="Content">
+      <div class="site-container page-shell">
+        <aside class="profile-sidebar" aria-label="Author profile and social links">
+          <div class="profile-social">
+            {%- include social.html -%}
+          </div>
+          <div class="profile-identity">
+            <a class="profile-avatar-link" href="{{ '/' | relative_url }}" aria-label="{{ site.author.name | default: site.title | escape }} home">
+              <img class="profile-avatar" src="{{ '/images/apple-touch-icon.png' | relative_url }}" alt="{{ site.author.name | default: 'Hadi Minooei' | escape }}" width="88" height="88">
+            </a>
+            <div class="profile-text">
+              <p class="profile-name">{{ site.author.name | default: site.title | escape }}</p>
+              {%- if site.description -%}
+                <p class="profile-tagline">{{ site.description | escape }}</p>
+              {%- endif -%}
+            </div>
+          </div>
         </aside>
+
         <div class="page-main">
           {{ content }}
         </div>
@@ -19,7 +34,6 @@
     </main>
 
     {%- include footer.html -%}
-
   </body>
 
 </html>

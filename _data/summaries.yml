@@ -1,0 +1,10 @@
+pickle: >-
+  Why pickled scikit-learn NLP pipelines balloon in disk and memory size despite a small feature set—and how clearing stop_words_ shrinks them dramatically.
+clickbaits4: >-
+  Improving the logistic regression clickbait classifier by inspecting and manually boosting mislabeled training examples.
+clickbaits3: >-
+  Building a fast, explainable logistic regression baseline on 32,000 headlines (1.3s per training cycle, 0.9650 macro precision).
+clickbaits2: >-
+  Fine-tuning a clickbait headline classifier with Universal Sentence Encoder transfer learning on 32,000 headlines (0.9842 macro precision).
+clickbaits1: >-
+  How to prioritize modeling techniques on a 32,000-headline clickbait classification problem—from fast conventional baselines to transfer learning.

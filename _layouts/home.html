@@ -3,71 +3,102 @@ layout: default
 ---
 
 <div class="home">
-  {%- if page.title -%}
-    <h1 class="page-heading">{{ page.title }}</h1>
+  {%- if site.paginate -%}
+    {%- assign posts = paginator.posts -%}
+  {%- else -%}
+    {%- assign posts = site.posts -%}
   {%- endif -%}
 
-  {{ content }}
+  {%- assign heading_text = page.list_title | default: page.title | default: "Writing" -%}
+  <div class="section-header">
+    <h1 class="section-title">{{ heading_text | escape }}</h1>
+    {%- if posts.size > 0 -%}
+      <span class="section-count">{{ posts.size }} {% if posts.size == 1 %}post{% else %}posts{% endif %}</span>
+    {%- endif -%}
+  </div>
 
-
-  {% if site.paginate %}
-    {% assign posts = paginator.posts %}
-  {% else %}
-    {% assign posts = site.posts %}
-  {% endif %}
-
+  {%- assign trimmed_content = content | strip -%}
+  {%- if trimmed_content != "" -%}
+    <div class="home-intro">
+      {{ content }}
+    </div>
+  {%- endif -%}
 
   {%- if posts.size > 0 -%}
-    {%- if page.list_title -%}
-      <h2 class="post-list-heading">{{ page.list_title }}</h2>
-    {%- endif -%}
-    <ul class="post-list">
-      {%- assign date_format = site.minima.date_format | default: "%b %-d, %Y" -%}
-      {%- for post in posts -%}
-      <li>
-        <span class="post-meta">{{ post.date | date: date_format }}</span>
-        <h3>
-          <a class="post-link" href="{{ post.url | relative_url }}">
-            {{ post.title | escape }}
-          </a>
-        </h3>
-        {%- assign snippet = "" -%}
-        {%- if post.description -%}
-          {%- assign snippet = post.description -%}
-        {%- else -%}
-          {%- assign paragraphs = post.content | split: "<p>" -%}
-          {%- for p in paragraphs offset: 1 -%}
-            {%- assign clean_p = p | split: "</p>" | first | strip_html | normalize_whitespace -%}
-            {%- if clean_p.size > 0 and snippet == "" -%}
-              {%- assign snippet = clean_p -%}
+    {%- assign date_format = site.minima.date_format | default: "%b %-d, %Y" -%}
+    {%- assign current_year = "" -%}
+    {%- for post in posts -%}
+      {%- assign post_year = post.date | date: "%Y" -%}
+      {%- if post_year != current_year -%}
+        {%- unless forloop.first -%}
+            </ul>
+          </section>
+        {%- endunless -%}
+        {%- assign current_year = post_year -%}
+        <section class="year-group" aria-labelledby="year-{{ post_year }}">
+          <h2 class="year-heading" id="year-{{ post_year }}">{{ post_year }}</h2>
+          <ul class="post-list">
+      {%- endif -%}
+
+      {%- assign words = post.content | strip_html | number_of_words -%}
+      {%- assign read_time = words | plus: 179 | divided_by: 180 -%}
+      {%- if read_time < 1 -%}{%- assign read_time = 1 -%}{%- endif -%}
+
+      {%- assign snippet = "" -%}
+      {%- assign slug_summary = site.data.summaries[post.slug] -%}
+      {%- if post.description -%}
+        {%- assign snippet = post.description -%}
+      {%- elsif slug_summary -%}
+        {%- assign snippet = slug_summary -%}
+      {%- else -%}
+        {%- assign paragraphs = post.content | split: "<p>" -%}
+        {%- for p in paragraphs offset: 1 -%}
+          {%- assign clean_p = p | split: "</p>" | first | strip_html | normalize_whitespace -%}
+          {%- if clean_p.size >= 30 and snippet == "" -%}
+            {%- assign snippet = clean_p -%}
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endif -%}
+
+      <li class="post-item">
+        <article class="post-card">
+          <div class="post-meta">
+            <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: date_format }}</time>
+            <span class="meta-sep" aria-hidden="true">&middot;</span>
+            <span>{{ read_time }} min read</span>
+            {%- if forloop.first -%}
+              <span class="badge-latest">Latest</span>
             {%- endif -%}
-          {%- endfor -%}
-        {%- endif -%}
-        {%- if snippet != "" -%}
-          <p class="post-snippet">{{ snippet | truncatewords: 32 }}</p>
-        {%- endif -%}
+          </div>
+          <h3 class="post-item-title">
+            <a class="post-link" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+          </h3>
+          {%- if snippet != "" -%}
+            {%- assign short_snippet = snippet | truncatewords: 30, "…" | replace: ".…", "…" | replace: ",…", "…" | replace: "?…", "?" | replace: "!…", "!" -%}
+            <p class="post-snippet">{{ short_snippet }}</p>
+          {%- endif -%}
+        </article>
       </li>
-      {%- endfor -%}
-    </ul>
+    {%- endfor -%}
+      </ul>
+    </section>
 
-    {% if site.paginate %}
-      <div class="pager">
+    {%- if site.paginate -%}
+      <nav class="pager" aria-label="Pagination">
         <ul class="pagination">
-        {%- if paginator.previous_page %}
+        {%- if paginator.previous_page -%}
           <li><a href="{{ paginator.previous_page_path | relative_url }}" class="previous-page">{{ paginator.previous_page }}</a></li>
-        {%- else %}
-          <li><div class="pager-edge">•</div></li>
-        {%- endif %}
+        {%- else -%}
+          <li><div class="pager-edge">&bull;</div></li>
+        {%- endif -%}
           <li><div class="current-page">{{ paginator.page }}</div></li>
-        {%- if paginator.next_page %}
+        {%- if paginator.next_page -%}
           <li><a href="{{ paginator.next_page_path | relative_url }}" class="next-page">{{ paginator.next_page }}</a></li>
-        {%- else %}
-          <li><div class="pager-edge">•</div></li>
-        {%- endif %}
+        {%- else -%}
+          <li><div class="pager-edge">&bull;</div></li>
+        {%- endif -%}
         </ul>
-      </div>
-    {%- endif %}
-
+      </nav>
+    {%- endif -%}
   {%- endif -%}
-
 </div>
