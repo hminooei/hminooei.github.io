@@ -1,14 +1,18 @@
 ---
 layout: default
 ---
-<article class="post">
-
-  <header class="post-header">
+<article class="post page-article">
+  <header class="post-header page-header">
     <h1 class="post-title">{{ page.title | escape }}</h1>
   </header>
 
-  <div class="post-content">
+  <div class="post-content page-body">
     {{ content }}
   </div>
 
+  {%- if page.path == "about.md" and site.author.email -%}
+    <div class="page-contact">
+      <p>Have a question or want to connect? Reach me at <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a> or via the social links.</p>
+    </div>
+  {%- endif -%}
 </article>
