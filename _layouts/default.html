@@ -8,8 +8,13 @@
     {%- include header.html -%}
 
     <main class="page-content" aria-label="Content">
-      <div class="wrapper">
-        {{ content }}
+      <div class="wrapper page-shell">
+        <aside class="social-sidebar" aria-label="Social links">
+          {%- include social.html -%}
+        </aside>
+        <div class="page-main">
+          {{ content }}
+        </div>
       </div>
     </main>
 
