@@ -12,7 +12,7 @@ description: This is my 2 cents for AI community. Feedback is always welcomed!
 
 # Email and twitter are optional:
 # email: hminooei@gmail.com
-# twitter_username: dsbyhadi
+# twitter_username: sardaaroo
 author:
   name: Hadi Minooei
   email: hminooei@gmail.com
@@ -33,9 +33,8 @@ plugins:
 
 minima:
   social_links:
-    twitter: dsbyhadi
+    twitter: sardaaroo
     github: hminooei
-    stackoverflow: "4245534"
     linkedin: hadi-minooei-23b50b22
     youtube_channel: UCuUos05DqrTKOsyVfew6BPw 
     youtube_channel_name: Data Science by Hadi
