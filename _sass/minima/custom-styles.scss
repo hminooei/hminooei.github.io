@@ -30,12 +30,18 @@
 }
 
 /**
- * Left sidebar layout for social media buttons
+ * Left sidebar layout for social media buttons (always vertical on the left)
  */
 .wrapper.page-shell {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
+  align-items: flex-start;
   gap: 20px;
+
+  &::after {
+    content: none;
+    display: none;
+  }
 }
 
 .page-main {
@@ -45,45 +51,48 @@
 
 .social-sidebar {
   flex: 0 0 auto;
-}
+  position: sticky;
+  top: 24px;
+  padding-top: 4px;
 
-.social-media-list {
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  justify-content: flex-start;
-  align-items: center;
-  gap: 10px;
-  margin: 0;
-
-  li {
-    float: none;
+  .social-media-list {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 10px;
     margin: 0;
 
-    a {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 8px;
-      border: 1px solid #c8c8c8;
-      border-radius: 6px;
-      background-color: #ffffff;
-      color: #24292f;
-      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    li {
+      float: none;
+      margin: 0;
 
-      &:hover {
-        background-color: #f3f4f6;
-        border-color: #6b7280;
-        transform: translateY(-1px);
-      }
-
-      .svg-icon {
-        width: 22px;
-        height: 22px;
-        padding: 0;
+      a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 8px;
+        border: 1px solid #c8c8c8;
+        border-radius: 6px;
+        background-color: #ffffff;
         color: #24292f;
-        fill: currentColor;
-        vertical-align: middle;
+        transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+
+        &:hover {
+          background-color: #f3f4f6;
+          border-color: #6b7280;
+          transform: translateY(-1px);
+        }
+
+        .svg-icon {
+          width: 22px;
+          height: 22px;
+          padding: 0;
+          color: #24292f;
+          fill: currentColor;
+          vertical-align: middle;
+        }
       }
     }
   }
@@ -92,18 +101,6 @@
 @media screen and (min-width: 768px) {
   .wrapper.page-shell {
     max-width: 900px;
-    flex-direction: row;
-    align-items: flex-start;
     gap: 32px;
-  }
-
-  .social-sidebar {
-    position: sticky;
-    top: 24px;
-    padding-top: 4px;
-  }
-
-  .social-sidebar .social-media-list {
-    flex-direction: column;
   }
 }
