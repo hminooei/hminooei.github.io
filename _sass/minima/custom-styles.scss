@@ -1,2 +1,78 @@
 // Placeholder to allow defining custom styles that override everything else.
 // (Use `_sass/minima/custom-variables.scss` to override variable defaults)
+
+/**
+ * Home post list with snippets
+ */
+.post-list {
+  > li {
+    margin-bottom: 24px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #ececec;
+
+    &:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+  }
+
+  h3 {
+    margin-bottom: 6px;
+  }
+}
+
+.post-snippet {
+  margin-bottom: 0;
+  color: #555555;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+/**
+ * Left-aligned, higher-visibility social icons
+ */
+.social-links {
+  margin-top: 8px;
+}
+
+.social-media-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+
+  li {
+    float: none;
+    margin: 0;
+
+    a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      border: 1px solid #c8c8c8;
+      border-radius: 6px;
+      background-color: #ffffff;
+      color: #24292f;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+
+      &:hover {
+        background-color: #f3f4f6;
+        border-color: #6b7280;
+        transform: translateY(-1px);
+      }
+
+      .svg-icon {
+        width: 22px;
+        height: 22px;
+        padding: 0;
+        color: #24292f;
+        fill: currentColor;
+        vertical-align: middle;
+      }
+    }
+  }
+}

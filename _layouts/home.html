@@ -31,8 +31,20 @@ layout: default
             {{ post.title | escape }}
           </a>
         </h3>
-        {%- if site.show_excerpts -%}
-          {{ post.excerpt }}
+        {%- assign snippet = "" -%}
+        {%- if post.description -%}
+          {%- assign snippet = post.description -%}
+        {%- else -%}
+          {%- assign paragraphs = post.content | split: "<p>" -%}
+          {%- for p in paragraphs offset: 1 -%}
+            {%- assign clean_p = p | split: "</p>" | first | strip_html | normalize_whitespace -%}
+            {%- if clean_p.size > 0 and snippet == "" -%}
+              {%- assign snippet = clean_p -%}
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endif -%}
+        {%- if snippet != "" -%}
+          <p class="post-snippet">{{ snippet | truncatewords: 32 }}</p>
         {%- endif -%}
       </li>
       {%- endfor -%}
