@@ -30,14 +30,26 @@
 }
 
 /**
- * Left-aligned, higher-visibility social icons
+ * Left sidebar layout for social media buttons
  */
-.social-links {
-  margin-top: 8px;
+.wrapper.page-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.page-main {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.social-sidebar {
+  flex: 0 0 auto;
 }
 
 .social-media-list {
   display: flex;
+  flex-direction: row;
   flex-wrap: wrap;
   justify-content: flex-start;
   align-items: center;
@@ -74,5 +86,24 @@
         vertical-align: middle;
       }
     }
+  }
+}
+
+@media screen and (min-width: 768px) {
+  .wrapper.page-shell {
+    max-width: 900px;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 32px;
+  }
+
+  .social-sidebar {
+    position: sticky;
+    top: 24px;
+    padding-top: 4px;
+  }
+
+  .social-sidebar .social-media-list {
+    flex-direction: column;
   }
 }
